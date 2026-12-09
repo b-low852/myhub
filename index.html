@@ -6,7 +6,7 @@
     <title>mvhub - Web Developer</title>
     <link rel="icon" type="image/png" href="mvhub.png">
     <meta name="description" content="mvhub - Professional Web & App Development. Beautiful, modern websites and mobile apps that help your business grow.">
-    <meta name="theme-color" content="#07071a">
+    <meta name="theme-color" content="#e8f1fb">
 
     <!-- Open Graph (WhatsApp, Facebook, Telegram preview) -->
     <meta property="og:type" content="website">
@@ -28,17 +28,19 @@
 
     <style>
         :root {
-            --bg: #07071a;
-            --bg-2: #0d0d26;
-            --card: rgba(255, 255, 255, 0.04);
-            --card-border: rgba(255, 255, 255, 0.09);
-            --text: #e5e7f5;
-            --muted: #9ca3c7;
-            --indigo: #6366f1;
-            --violet: #8b5cf6;
-            --cyan: #22d3ee;
-            --pink: #ec4899;
-            --grad: linear-gradient(120deg, #6366f1 0%, #8b5cf6 45%, #22d3ee 100%);
+            /* Light "airy blue + coral" palette */
+            --bg: #e8f1fb;
+            --bg-2: #d6e5f6;
+            --card: rgba(255, 255, 255, 0.55);
+            --card-border: rgba(30, 64, 120, 0.12);
+            --text: #0f1d3a;
+            --muted: #4b5d7e;
+            --indigo: #2f5fb3;
+            --violet: #5b7fd1;
+            --cyan: #2563c9;
+            --pink: #f26b83;
+            --navy: #1e3a78;
+            --grad: linear-gradient(120deg, #1e3a78 0%, #2f5fb3 40%, #f26b83 100%);
             --mx: 0;
             --my: 0;
         }
@@ -1605,6 +1607,177 @@
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; }
         }
+        /* ==========================================================
+           Light theme: airy blue background, navy text, coral accent
+           (overrides the colours of the original dark design)
+           ========================================================== */
+        body {
+            background:
+                linear-gradient(180deg, #eef5fd 0%, #dce9f8 45%, #c9dcf3 100%) fixed;
+        }
+
+        body::before {
+            background:
+                radial-gradient(ellipse 45% 40% at 85% 15%, rgba(242, 107, 131, 0.22), transparent 70%),
+                radial-gradient(ellipse 55% 45% at 10% 85%, rgba(47, 95, 179, 0.22), transparent 70%),
+                radial-gradient(ellipse 40% 30% at 50% 50%, rgba(255, 255, 255, 0.5), transparent 70%),
+                linear-gradient(rgba(30,64,120,0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+                linear-gradient(90deg, rgba(30,64,120,0.035) 1px, transparent 1px) 0 0 / 60px 60px;
+        }
+
+        .cursor-glow { background: radial-gradient(circle, rgba(242, 107, 131, 0.14), transparent 65%); }
+
+        /* See-through glass menu bar */
+        .nav-container {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(6px) saturate(140%);
+            -webkit-backdrop-filter: blur(6px) saturate(140%);
+            box-shadow: 0 8px 24px -14px rgba(30, 64, 120, 0.25), inset 0 1px 0 rgba(255,255,255,0.6);
+        }
+        nav.scrolled .nav-container { background: rgba(255, 255, 255, 0.2); }
+        .logo, .nav-links a:hover { color: var(--text); }
+        .menu-toggle span { background: var(--text); }
+        .logo-cube span { background: rgba(47, 95, 179, 0.2); border-color: var(--indigo); }
+
+        .hero-glow { background: radial-gradient(circle, rgba(242,107,131,0.35), rgba(47,95,179,0.2) 40%, transparent 70%); }
+        .badge { background: rgba(255, 255, 255, 0.6); border-color: rgba(255,255,255,0.9); }
+
+        /* Thin navy line + italic gradient line, like the reference */
+        .hero h1 .line-3d {
+            color: var(--text);
+            font-weight: 500;
+            text-shadow: 0 2px 0 rgba(255,255,255,0.7), 0 12px 30px rgba(30, 64, 120, 0.15);
+        }
+        .hero h1 .line-grad {
+            font-style: italic;
+            background: linear-gradient(90deg, #1e3a78, #2f5fb3 35%, #f26b83 65%, #2f5fb3 85%, #1e3a78);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            filter: drop-shadow(0 8px 20px rgba(47, 95, 179, 0.25));
+            padding-right: 0.08em;
+        }
+
+        /* Coral call-to-action buttons */
+        .btn-primary,
+        .pricing-card.featured .plan-button,
+        .template-card-button {
+            color: #fff;
+            background: linear-gradient(180deg, #f7808f, #ef5f78);
+            box-shadow: 0 10px 25px -8px rgba(239, 95, 120, 0.7), inset 0 1px 0 rgba(255,255,255,0.35);
+        }
+        .btn-primary:hover,
+        .template-card-button:hover { box-shadow: 0 16px 34px -8px rgba(239, 95, 120, 0.85), inset 0 1px 0 rgba(255,255,255,0.35); }
+
+        .btn-ghost { color: var(--text); background: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.9); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.9); }
+
+        .scroll-hint { border-color: rgba(15, 29, 58, 0.3); }
+        .scroll-hint::after { background: var(--text); }
+
+        .marquee { background: rgba(255, 255, 255, 0.4); }
+        .marquee-track span { color: var(--navy); }
+        .marquee-track span:nth-child(even) { color: transparent; -webkit-text-stroke: 1px rgba(30, 58, 120, 0.5); }
+
+        .section-title { background: linear-gradient(180deg, #0f1d3a 30%, #2f5fb3); -webkit-background-clip: text; background-clip: text; }
+
+        .glass {
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 45px -20px rgba(30, 64, 120, 0.35), inset 0 1px 0 #fff;
+        }
+        .glare { background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.55), transparent 55%); }
+
+        /* Tabs */
+        .tabs { background: rgba(255, 255, 255, 0.55); border-color: rgba(255,255,255,0.9); }
+        .tab:hover { color: var(--text); }
+        .tab.active {
+            color: #fff;
+            background: linear-gradient(135deg, #2f5fb3, #1e3a78);
+            box-shadow: 0 8px 22px -6px rgba(30, 58, 120, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        .tab-stage {
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow:
+                0 14px 0 -7px rgba(47, 95, 179, 0.2),
+                0 28px 0 -14px rgba(242, 107, 131, 0.15),
+                0 40px 80px -30px rgba(30, 64, 120, 0.4);
+        }
+
+        .app-video { box-shadow: 0 0 0 1px rgba(255,255,255,0.8), 0 40px 90px -25px rgba(30, 64, 120, 0.55); }
+
+        /* Pricing */
+        .pricing-card.featured {
+            background:
+                linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(226, 237, 251, 0.95)) padding-box,
+                linear-gradient(135deg, #2f5fb3, #f26b83) border-box;
+            box-shadow: 0 30px 70px -25px rgba(47, 95, 179, 0.5);
+        }
+        .popular { background: linear-gradient(180deg, #f7808f, #ef5f78); box-shadow: 0 8px 20px rgba(239, 95, 120, 0.45); }
+        .plan-features li { color: #33456a; }
+        .plan-features li::before { background: linear-gradient(135deg, #2f5fb3, #60a5fa); }
+        .plan-button { color: var(--text); background: rgba(255,255,255,0.7); }
+        .plan-button:hover { background: #fff; }
+
+        /* Templates, app services, shop */
+        .template-card-video { box-shadow: 0 20px 40px -15px rgba(30, 64, 120, 0.45); }
+        .plan-name,
+        .template-card-name,
+        .app-services-card h3,
+        .shop-item-name,
+        .about-text strong,
+        .contact-item a { color: var(--text); }
+        .contact-item a:hover { color: var(--pink); }
+
+        .phone { box-shadow: 30px 40px 60px -25px rgba(30, 64, 120, 0.55), 0 0 60px rgba(242,107,131,0.25); }
+        .phone-chip { color: var(--text); background: rgba(255, 255, 255, 0.92); border-color: rgba(255,255,255,1); box-shadow: 0 8px 20px -8px rgba(30,64,120,0.35); }
+
+        .cube-scene { background: radial-gradient(circle at 50% 60%, rgba(242,107,131,0.22), transparent 70%); }
+        .cube span {
+            color: var(--navy);
+            border-color: rgba(47, 95, 179, 0.55);
+            background: linear-gradient(135deg, rgba(255,255,255,0.65), rgba(47,95,179,0.25));
+        }
+        .shop-item-button { background: rgba(255,255,255,0.55); }
+
+        .about-image { box-shadow: 0 30px 60px -20px rgba(30, 64, 120, 0.5); }
+        .about-photo-inner::after { border-color: rgba(242, 107, 131, 0.7); }
+        .orbit { border-color: rgba(47, 95, 179, 0.35); }
+
+        .contact-card {
+            background:
+                radial-gradient(circle at 80% 0%, rgba(242,107,131,0.25), transparent 55%),
+                radial-gradient(circle at 10% 100%, rgba(47,95,179,0.2), transparent 55%),
+                rgba(255, 255, 255, 0.6);
+        }
+
+        .social-link.tiktok { border-color: transparent; }
+
+        /* Lanyard badge in deep blue, like the sphere in the reference */
+        .id-body {
+            background:
+                radial-gradient(circle at 75% 0%, rgba(242,107,131,0.55), transparent 55%),
+                linear-gradient(165deg, #2f5fb3 0%, #1e3a78 55%, #13264f 100%);
+            box-shadow:
+                inset 0 1px 0 rgba(255,255,255,0.3),
+                0 30px 60px -18px rgba(19, 38, 79, 0.6),
+                0 0 45px -12px rgba(242,107,131,0.55);
+        }
+        .id-head { color: #dbe7fb; }
+        .id-role { color: #ffc2cc; }
+        .id-photo { box-shadow: 0 10px 25px -5px rgba(242,107,131,0.6); }
+
+        .template-modal { background: rgba(15, 29, 58, 0.8); }
+
+        @media (max-width: 768px) {
+            .nav-container { background: rgba(255, 255, 255, 0.12); }
+            .nav-links {
+                background: rgba(255, 255, 255, 0.97);
+                border-color: rgba(255,255,255,1);
+                box-shadow: 0 20px 50px -15px rgba(30, 64, 120, 0.4);
+            }
+        }
     </style>
 </head>
 <body>
@@ -2274,10 +2447,10 @@
             ctx.lineJoin = 'round';
 
             // shadow / edge
-            path(); ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(20, 15, 60, 0.9)'; ctx.stroke();
+            path(); ctx.lineWidth = 16; ctx.strokeStyle = 'rgba(19, 38, 79, 0.85)'; ctx.stroke();
             // fabric
             const g = ctx.createLinearGradient(anchor.x, 0, pts[N - 1].x, pts[N - 1].y);
-            g.addColorStop(0, '#4f46e5'); g.addColorStop(0.5, '#7c3aed'); g.addColorStop(1, '#6366f1');
+            g.addColorStop(0, '#1e3a78'); g.addColorStop(0.5, '#2f5fb3'); g.addColorStop(1, '#f26b83');
             path(); ctx.lineWidth = 12; ctx.strokeStyle = g; ctx.stroke();
             // stitching
             path(); ctx.lineWidth = 1.2; ctx.setLineDash([3, 7]); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.stroke();
@@ -2373,16 +2546,16 @@
         document.querySelector('.hero-glow').style.opacity = '0.5';
 
         const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x07071a, 0.04);
+        scene.fog = new THREE.FogExp2(0xe8f1fb, 0.025);
 
         const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
         camera.position.set(0, 0, 10);
 
         // Lights
-        scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-        const keyLight = new THREE.PointLight(0x8b5cf6, 80, 40);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+        const keyLight = new THREE.PointLight(0xf26b83, 90, 40);
         keyLight.position.set(5, 4, 6);
-        const rimLight = new THREE.PointLight(0x22d3ee, 70, 40);
+        const rimLight = new THREE.PointLight(0x60a5fa, 70, 40);
         rimLight.position.set(-6, -3, 4);
         const fillLight = new THREE.DirectionalLight(0xffffff, 0.6);
         fillLight.position.set(0, 5, 5);
@@ -2394,26 +2567,26 @@
 
         const core = new THREE.Mesh(
             new THREE.IcosahedronGeometry(1.7, 1),
-            new THREE.MeshStandardMaterial({ color: 0x6366f1, metalness: 0.55, roughness: 0.2, flatShading: true })
+            new THREE.MeshStandardMaterial({ color: 0x2f5fb3, metalness: 0.45, roughness: 0.2, flatShading: true })
         );
         const shell = new THREE.Mesh(
             new THREE.IcosahedronGeometry(2.35, 1),
-            new THREE.MeshBasicMaterial({ color: 0xa78bfa, wireframe: true, transparent: true, opacity: 0.22 })
+            new THREE.MeshBasicMaterial({ color: 0x2f5fb3, wireframe: true, transparent: true, opacity: 0.25 })
         );
         const ring1 = new THREE.Mesh(
             new THREE.TorusGeometry(3.1, 0.025, 16, 200),
-            new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.7 })
+            new THREE.MeshBasicMaterial({ color: 0xf26b83, transparent: true, opacity: 0.85 })
         );
         ring1.rotation.x = Math.PI / 2.3;
         const ring2 = new THREE.Mesh(
             new THREE.TorusGeometry(3.6, 0.015, 16, 200),
-            new THREE.MeshBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.5 })
+            new THREE.MeshBasicMaterial({ color: 0x1e3a78, transparent: true, opacity: 0.45 })
         );
         ring2.rotation.set(Math.PI / 1.7, 0.4, 0);
         group.add(core, shell, ring1, ring2);
 
         // Orbiting satellites
-        const palette = [0x6366f1, 0x8b5cf6, 0x22d3ee, 0xec4899, 0xa5b4fc];
+        const palette = [0x2f5fb3, 0xf26b83, 0x1e3a78, 0xf7a1b0, 0x6b8fd8];
         const geos = [
             new THREE.TorusGeometry(0.28, 0.1, 16, 40),
             new THREE.OctahedronGeometry(0.32),
@@ -2449,7 +2622,7 @@
         }
         const starGeo = new THREE.BufferGeometry();
         starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xc7d2fe, size: 0.05, transparent: true, opacity: 0.85, sizeAttenuation: true }));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x2f5fb3, size: 0.04, transparent: true, opacity: 0.35, sizeAttenuation: true }));
         scene.add(stars);
 
         // Layout: sculpture on the right on wide screens, centred above the text on narrow screens
